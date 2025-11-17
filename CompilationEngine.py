@@ -232,6 +232,7 @@ class CompilationEngine:
         self._eat('(', self.tokenizer.SYMBOL)
         self.compileExpression()
         self._eat(')', self.tokenizer.SYMBOL)
+        self.vm_writer.writeArithmetic('not')
         else_label = self._new_label('IF_ELSE_')
         end_label = self._new_label('IF_END_')
         self.vm_writer.writeIf(else_label)
