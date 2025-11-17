@@ -56,3 +56,10 @@ class SymbolTable:
         if name in self.class_table:
             return self.class_table[name]['index']
         return None
+
+    def dump(self):
+        print("Class Scope Symbols:")
+        for name, info in self.class_table.items():
+            print(f"Name: {name}, Type: {info['type']}, Kind: {info['kind']}, Index: {info['index']}")
+        print("\nRunning Indices:")
+        print(self.indices)
